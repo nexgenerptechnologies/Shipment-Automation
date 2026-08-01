@@ -157,7 +157,7 @@ def run_validation(docname):
             
             row_errors = []
             v_id_val = str(row[col_map["v_id"]]).strip() if col_map.get("v_id") is not None and row[col_map["v_id"]] else ""
-            v_type = str(row[col_map["v_type"]]).strip() if col_map.get("v_type") is not None else ""
+            v_type = str(row[col_map["v_type"]]).strip() if col_map.get("v_type") is not None and row[col_map["v_type"]] is not None else ""
             account = str(row[col_map["account"]]).strip() if col_map.get("account") is not None and row[col_map["account"]] else ""
             p_type = str(row[col_map["party_type"]]).strip() if col_map.get("party_type") is not None and row[col_map["party_type"]] else ""
             party_val = str(row[col_map["party"]]).strip() if col_map.get("party") is not None and row[col_map["party"]] else ""
@@ -258,7 +258,7 @@ def run_processing(docname):
             if not any(row): continue
             
             v_id_val = str(row[col_map["v_id"]]).strip() if col_map.get("v_id") is not None and row[col_map["v_id"]] else ""
-            v_type = str(row[col_map["v_type"]]).strip() if col_map.get("v_type") is not None else ""
+            v_type = str(row[col_map["v_type"]]).strip() if col_map.get("v_type") is not None and row[col_map["v_type"]] is not None else ""
             remark = str(row[col_map["remark"]]).strip() if col_map.get("remark") is not None and row[col_map["remark"]] else ""
             posting_date = parse_excel_date(row[col_map["posting_date"]]) if col_map.get("posting_date") is not None else ""
             
@@ -275,7 +275,7 @@ def run_processing(docname):
             try:
                 first = rows[0]
                 je = frappe.new_doc("Journal Entry")
-                je.voucher_type = str(first[col_map["v_type"]]).strip()
+                je.voucher_type = str(first[col_map["v_type"]]).strip() if first[col_map["v_type"]] is not None else ""
                 je.posting_date = parse_excel_date(first[col_map["posting_date"]])
                 remark_val = str(first[col_map["remark"]]).strip() if col_map.get("remark") is not None and str(first[col_map["remark"]]).strip() else f"Bulk Import {je.voucher_type}"
                 je.user_remark = remark_val
