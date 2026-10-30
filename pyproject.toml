@@ -16,6 +16,9 @@ app_description = "Automated Import Shipment Processing"
 app_email = "admin@nexgenerp.com"
 app_license = "MIT"
 
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0-dev,<17.0.0"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["shipment_automation*"]
