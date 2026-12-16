@@ -377,6 +377,7 @@ def run_processing(docname):
                 sr = frappe.new_doc("Stock Reconciliation")
                 sr.company = company
                 sr.purpose = purpose
+                sr.set_posting_time = 1
                 sr.posting_date = posting_date
                 if purpose == "Opening Stock" and company:
                     temp_acc = frappe.db.get_value(
